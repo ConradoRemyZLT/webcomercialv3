@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.usrfiles.com https://*.wix-site-host.com https://*.wixstatic.com https://tile.openstreetmap.org; font-src 'self'; frame-src https://www.youtube-nocookie.com https://kuula.co; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#323232">
+<title>ZLT · Presentaciones</title>
+<link rel="icon" href="img/marca/zlt.webp">
+<link rel="stylesheet" href="css/leaflet.css">
+<link rel="stylesheet" href="css/figura.css">
+<link rel="stylesheet" href="css/sitio.css">
+<!-- ACCESO: si la herramienta se publica, el control de acceso se carga acá (ver ENTREGA.md, «Acceso interno»). -->
+</head>
+<body>
+
+<header class="barra">
+  <img class="logo" src="img/marca/zlt.webp" alt="ZLT">
+  <span class="rot">Presentaciones · uso interno</span>
+  <span class="esp"></span>
+  <button class="bbtn" id="b-nueva" type="button" hidden>Nueva reunión</button>
+  <div class="idi" role="group" aria-label="Idioma de la presentación">
+    <button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button>
+  </div>
+  <button class="bbtn" id="b-pdf" type="button" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+    <span>Exportar PDF</span>
+  </button>
+  <button class="bbtn pri" id="b-pres" type="button" disabled>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    <span>Iniciar presentación</span>
+  </button>
+</header>
+
+<main>
+  <section id="inicio" aria-label="Objetivo de la reunión"></section>
+  <section id="edicion" hidden>
+    <aside class="panel" id="panel" aria-label="Edición de la propuesta"></aside>
+    <div class="previa" id="previa" aria-label="Vista previa"></div>
+  </section>
+</main>
+
+<div id="imprimir" aria-hidden="true"></div>
+
+<noscript><p style="padding:100px 24px;font:16px sans-serif">Esta herramienta necesita JavaScript activado.</p></noscript>
+
+<script src="js/catalogo.js"></script>
+<script src="js/reglas.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/leaflet.js"></script>
+<script src="js/figura.js"></script>
+<script src="js/sitio.js"></script>
+</body>
+</html>

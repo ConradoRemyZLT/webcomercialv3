@@ -1,0 +1,303 @@
+/* =====================================================================================
+   figura.css · componente de figura isométrica (ZLTFigura) · ZLT Presentaciones
+   Todo vive bajo .zfig, para no chocar con el sitio que lo aloja.
+
+   1. Pintura del SVG   reglas del kit anatomy (.iso-*), tema claro con los ajustes ZLT de
+                        la web v10, .acc/.dk/.glass, .skylight, .gable, .pt/.veh/.mod y las
+                        reglas por capa (sacar y explotar). Copiadas del CSS compilado de la
+                        v10 (sitio/index.html y sitio/proyectos/nodo.html) y puestas bajo .zfig.
+   2. Componente        marco, tarjeta, controles, línea de tiempo, capas y módulos.
+                        Todo en em, relativo al font-size del contenedor.
+   3. Vista fija        el SVG estático que devuelve ZLTFigura.congelar (impresión, miniaturas).
+
+   Paleta: grises ZLT #323232, #646366, #C8C8C8; acento de interfaz #72838D; y el acento
+   del proyecto (--zfig-acento) solo donde lo usa la v10: módulos marcados y su selector.
+   ===================================================================================== */
+
+/* ------------------------------------------------------------------ 1. pintura del SVG */
+.zfig{
+  /* acento del proyecto: lo pisa el componente con datos.acento y datos.acentoCaras */
+  --zfig-acento:#0026A3;
+  --zfig-acc-luz:#2142B5;
+  --zfig-acc-sombra:#0B2A8F;
+  /* multiplicador del grosor de línea: 1 = como la v10; el componente lo baja en tamaños chicos */
+  --zfig-trazo:1;
+  /* tema claro del kit (.iso[data-theme="light"]) con los ajustes ZLT de la v10 (body.iso[data-theme="light"]) */
+  --anatomy-page:#fff;--anatomy-card:#fff;--anatomy-text:#646366;--anatomy-strong:#323232;--anatomy-muted:#646366;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#323232;--anatomy-mid:#77777d;--anatomy-lo:#a0a0a6;--anatomy-faint:#cacacd;--anatomy-lit:#72838D;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+}
+.zfig .iso-svg path,.zfig .iso-svg circle,svg.zfig path,svg.zfig circle{vector-effect:non-scaling-stroke}
+/* detalle fino (uniones en sitio, hasta el bulón): como el trazo no escala, a poco aumento sería una mancha. figura.js
+   marca data-fino recién con zoom alto; ahí aparece lo fino y se oculta la versión llena que lo reemplaza */
+.zfig:not([data-fino]) .zfig-fino,.zfig[data-fino] .zfig-grueso{display:none}
+.zfig .iso-fill{fill:var(--anatomy-paper);stroke:none}
+.zfig .iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.zfig .iso-shade,.zfig .iso-top{stroke:none}
+.zfig .iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.zfig .iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.zfig .iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.zfig .iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.zfig .iso-top{fill:var(--anatomy-top)}
+.zfig .iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.zfig .iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.zfig .iso-solid[data-seamless]>.iso-shade,.zfig .iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.zfig .iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.zfig .iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.zfig .iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.zfig .iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.zfig .iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.zfig .iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.zfig .iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.zfig .iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.zfig .iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+/* la v10 fija .iso-line en 1.1px y .iso-edge en 1.25px; acá se multiplican por --zfig-trazo */
+.zfig .iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:calc(1.1px*var(--zfig-trazo));stroke-linecap:round;stroke-linejoin:round}
+.zfig .iso-edge{stroke-width:calc(1.25px*var(--zfig-trazo))}
+.zfig .iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.zfig .iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.zfig .iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.zfig .iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.zfig .iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.zfig .iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.zfig .iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.zfig .iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.zfig .iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.zfig .iso-line[data-dashed]{stroke-dasharray:3 3}
+.zfig .iso-line[data-flow]{stroke-dasharray:2 6;animation:zfig-iso-flow 1600ms linear infinite}
+.zfig .iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.zfig .iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.zfig .iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.zfig .iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.zfig .iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.zfig .iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.zfig .iso-dots[data-tone="hi"] circle{opacity:.85}
+.zfig .iso-dots[data-tone="mid"] circle{opacity:.45}
+.zfig .iso-dots[data-tone="lo"] circle{opacity:.22}
+.zfig .iso-dots[data-tone="faint"] circle{opacity:.12}
+.zfig .iso-dots circle[data-pulse]{animation:zfig-iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.zfig .iso-face-text{fill:var(--anatomy-mid);font-family:inherit;letter-spacing:.04em}
+.zfig .iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.zfig .iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.zfig .iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.zfig .tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.zfig .tb-shine{fill:var(--anatomy-top);stroke:none}
+.zfig .tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.zfig .tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.zfig .tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.zfig .tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.zfig .tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes zfig-iso-flow{to{stroke-dashoffset:-32}}
+@keyframes zfig-iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+
+/* caras de color: acento del proyecto (franjas), oscuro y vidrio. Valores de la v10. */
+.zfig .acc .iso-fill,.zfig .acc .iso-top{fill:var(--zfig-acc-luz)}
+.zfig .acc .iso-shade{fill:var(--zfig-acc-sombra)}
+.zfig .dk .iso-fill,.zfig .dk .iso-top{fill:#3B3B42}
+.zfig .dk .iso-shade{fill:#1E1E22}
+.zfig .glass .iso-fill,.zfig .glass .iso-top{fill:#C9D5DE}
+.zfig .skylight{fill:#DDE6EA;stroke:#9FB0BA;stroke-width:.6;opacity:.85}
+.zfig .gable{fill:var(--anatomy-shade-2);stroke:var(--anatomy-hi);stroke-width:1.2px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+
+/* piezas que entran por paso, vehículos de obra y capas de la página de proyecto */
+.zfig .pt{opacity:0;transform:translate(0px,-38.07px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.4,.4,1)}
+.zfig .pt.on{opacity:1;transform:none}
+.zfig .veh{transition:opacity .4s ease;opacity:0}
+.zfig .veh[data-on]{opacity:1}
+.zfig .pg{transition:transform .7s cubic-bezier(.2,.9,.3,1),opacity .35s ease}
+
+/* módulos marcados sobre la nave */
+.zfig .mods{display:none}
+.zfig[data-modo="modulos"] .mods{display:inline}
+.zfig .mod{fill:var(--zfig-acento);fill-opacity:0;stroke:var(--zfig-acento);stroke-opacity:0;stroke-width:1.4;vector-effect:non-scaling-stroke;transition:fill-opacity .25s,stroke-opacity .25s}
+.zfig .mod.on{fill-opacity:.2;stroke-opacity:.9}
+
+/* sacar capas: una regla por capa (ids de GROUPS en nodo10.mjs) */
+.zfig[data-off~="fundaciones"] [data-g="fundaciones"],
+.zfig[data-off~="estructura"] [data-g="estructura"],
+.zfig[data-off~="cubierta"] [data-g="cubierta"],
+.zfig[data-off~="fachada"] [data-g="fachada"],
+.zfig[data-off~="piso"] [data-g="piso"],
+.zfig[data-off~="interior"] [data-g="interior"],
+.zfig[data-off~="instalaciones"] [data-g="instalaciones"],
+.zfig[data-off~="exterior"] [data-g="exterior"],
+.zfig[data-off~="operacion"] [data-g="operacion"]{opacity:0!important;pointer-events:none}
+
+/* vista explotada de Nodo Flex: EXPLODE de nodo10.mjs ya proyectado a px de pantalla (CSS compilado de la v10).
+   Tienen que coincidir con "explotar" de figuras/nodo-flex.js, que es lo que usa la vista fija.
+   Las figuras que no estén en ZLTFigura.reglasEnCss reciben estas reglas desde sus datos. */
+.zfig[data-figura="nodo-flex"][data-explotada] .pt.on[data-g="fundaciones"],.zfig[data-figura="nodo-flex"][data-explotada] .pg[data-g="fundaciones"]{transform:translate(0px,0px)}
+.zfig[data-figura="nodo-flex"][data-explotada] .pt.on[data-g="estructura"],.zfig[data-figura="nodo-flex"][data-explotada] .pg[data-g="estructura"]{transform:translate(0px,-25.32px)}
+.zfig[data-figura="nodo-flex"][data-explotada] .pt.on[data-g="instalaciones"],.zfig[data-figura="nodo-flex"][data-explotada] .pg[data-g="instalaciones"]{transform:translate(0px,-25.32px)}
+.zfig[data-figura="nodo-flex"][data-explotada] .pt.on[data-g="cubierta"],.zfig[data-figura="nodo-flex"][data-explotada] .pg[data-g="cubierta"]{transform:translate(0px,-59.08px)}
+.zfig[data-figura="nodo-flex"][data-explotada] .pt.on[data-g="fachada"],.zfig[data-figura="nodo-flex"][data-explotada] .pg[data-g="fachada"]{transform:translate(-41.18px,38.72px)}
+.zfig[data-figura="nodo-flex"][data-explotada] .pt.on[data-g="operacion"],.zfig[data-figura="nodo-flex"][data-explotada] .pg[data-g="operacion"]{transform:translate(-41.18px,38.72px)}
+
+/* sin animación: al restaurar un estado y con movimiento reducido */
+.zfig[data-quieto] .pt,.zfig[data-quieto] .veh,.zfig[data-quieto] .pg,.zfig[data-quieto] .mod{transition:none!important}
+@media (prefers-reduced-motion:reduce){
+  .zfig .pt,.zfig .veh,.zfig .pg,.zfig .mod{transition:none}
+  .zfig .iso-line[data-flow],.zfig .iso-dots circle[data-pulse]{animation:none}
+}
+
+/* ------------------------------------------------------------------ 2. componente */
+.zfig-comp{position:relative;display:block;width:100%;height:100%;min-height:0;box-sizing:border-box;font-family:inherit;line-height:1.3;color:#323232;text-align:left;-webkit-text-size-adjust:100%}
+.zfig-comp *,.zfig-comp *::before,.zfig-comp *::after{box-sizing:border-box}
+.zfig-comp [hidden]{display:none!important}
+.zfig-marco{position:relative;display:flex;flex-direction:column;gap:.5em;width:100%;height:100%;min-height:0}
+
+/* lienzo: la figura ocupa todo el ancho; guarda la proporción de la vista si el contenedor no fija el alto */
+.zfig-lienzo{position:relative;flex:1 1 auto;width:100%;min-height:8em;aspect-ratio:var(--zfig-ar,20/9)}
+.zfig-lienzo>svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible}
+.zfig-leyenda{position:absolute;left:0;bottom:0;margin:0;max-width:26em;font-size:.72em;line-height:1.4;color:#646366;pointer-events:none}
+
+/* tarjeta: al costado (arriba a la derecha, sobre la esquina vacía del dibujo) en contenedores anchos; arriba en angostos */
+.zfig-lado{position:absolute;top:0;right:0;z-index:2;width:21em;max-width:46%}
+.zfig-comp[data-modo="modulos"] .zfig-lado{width:24.5em;max-width:60%}
+.zfig-tarjeta{display:flex;flex-direction:column;gap:.25em;padding:.9em 1.1em;border-radius:1em;background:rgba(255,255,255,.92);border:1px solid #ECECED;box-shadow:0 .5em 1.75em rgba(50,50,50,.07)}
+.zfig-ante{font-size:.7em;letter-spacing:.24em;text-transform:uppercase;color:#72838D;font-weight:600}
+.zfig-tit{font-size:1.35em;font-weight:600;line-height:1.15;color:#323232}
+.zfig-dato{font-size:.95em;line-height:1.4;color:#646366}
+.zfig-lecturas{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;align-items:end;column-gap:1em;margin-top:.25em}
+.zfig-lectura{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.zfig-lectura span{font-size:.62em;letter-spacing:.14em;text-transform:uppercase;color:#646366;line-height:1.3;white-space:nowrap}
+.zfig-lectura b{font-size:1.55em;font-weight:700;line-height:1.15;color:var(--zfig-acento);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* pie: modos, controles de obra, capas y módulos */
+.zfig-pie{display:flex;flex-direction:column;gap:.5em;flex:0 0 auto;min-width:0}
+.zfig-barra{display:flex;flex-wrap:wrap;align-items:center;gap:.6em;min-width:0}
+.zfig-comp button,.zfig-comp input{font-family:inherit;font-size:1em}
+.zfig-comp button{margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.zfig-comp button:focus-visible,.zfig-comp input:focus-visible{outline:2px solid #72838D;outline-offset:2px}
+.zfig-comp button:disabled{cursor:default}
+
+.zfig-modos{display:inline-flex;flex:0 0 auto;gap:.15em;padding:.2em;border-radius:999px;background:#ECECED}
+.zfig-modos button{min-height:2.9em;padding:0 1.05em;border:0;border-radius:999px;background:transparent;font-size:.85em;font-weight:600;color:#646366;white-space:nowrap}
+.zfig-modos button[aria-pressed="true"]{background:#fff;color:#323232;box-shadow:0 .1em .45em rgba(50,50,50,.14)}
+.zfig-modos button:disabled{color:#C8C8C8}
+
+.zfig-ctl{display:flex;flex:0 0 auto;gap:.35em;align-items:center}
+.zfig-ctl button{display:inline-grid;place-items:center;width:2.6em;height:2.6em;padding:0;border-radius:999px;border:1px solid #C8C8C8;background:#fff;color:#323232}
+.zfig-ctl button:hover:not(:disabled){background:#ECECED}
+.zfig-ctl button:disabled{color:#C8C8C8}
+.zfig-ctl svg{width:1.15em;height:1.15em;display:block}
+.zfig-ctl .zfig-play{background:#323232;border-color:#323232;color:#fff}
+.zfig-ctl .zfig-play:hover:not(:disabled){background:#000}
+
+.zfig-linea{position:relative;flex:1 1 10em;min-width:8em;height:2.6em}
+.zfig-linea input{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
+.zfig-pista{position:absolute;left:.5em;right:.5em;top:50%;height:.38em;margin-top:-.19em;border-radius:1em;background:#ECECED}
+.zfig-pista::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--zfig-p,0%);border-radius:1em;background:#72838D}
+.zfig-marca{position:absolute;top:-.25em;width:2px;height:.88em;margin-left:-1px;background:#C8C8C8}
+.zfig-marca[data-hecho]{background:#646366}
+.zfig-cursor{position:absolute;top:50%;left:var(--zfig-p,0%);width:.95em;height:.95em;margin:-.475em 0 0 -.475em;border-radius:50%;background:#323232;border:2px solid #fff;box-shadow:0 1px 4px rgba(50,50,50,.3)}
+.zfig-linea input:focus-visible~.zfig-pista{outline:2px solid #72838D;outline-offset:.35em}
+
+.zfig-capas{display:flex;flex-wrap:wrap;gap:.45em;align-items:center;min-width:0}
+.zfig-capas button,.zfig-explotar{display:inline-flex;align-items:center;gap:.55em;min-height:2.9em;padding:0 1em;border-radius:999px;border:1px solid #C8C8C8;background:#fff;font-size:.84em;font-weight:600;color:#646366;white-space:nowrap}
+.zfig-capas button::before{content:"";width:.7em;height:.7em;border-radius:.2em;border:1.5px solid currentColor;flex:0 0 auto}
+.zfig-capas button[aria-pressed="true"]{color:#323232;border-color:#72838D;background:#F3F5F6}
+.zfig-capas button[aria-pressed="true"]::before{background:currentColor}
+.zfig-comp .zfig-explotar{font-size:.84em;background:#323232;border-color:#323232;color:#fff;margin-left:auto}
+.zfig-comp .zfig-explotar[aria-pressed="true"]{background:#72838D;border-color:#72838D}
+
+.zfig-selector{display:flex;flex:1 1 22em;flex-wrap:wrap;align-items:center;gap:.5em;min-width:0}
+.zfig-selector input[type="range"]{flex:1 1 9em;min-width:7em;height:2.6em;margin:0;accent-color:var(--zfig-acento);cursor:pointer}
+.zfig-selector button{min-height:2.9em;padding:0 1em;border-radius:999px;border:1px solid #C8C8C8;background:#fff;font-size:.84em;font-weight:600;color:var(--zfig-acento);white-space:nowrap}
+.zfig-selector button[aria-pressed="true"]{background:var(--zfig-acento);border-color:var(--zfig-acento);color:#fff}
+
+.zfig-ficha{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.3em 1em;margin:0}
+.zfig-ficha>div{display:flex;flex-direction:column;gap:.1em;padding-top:.4em;border-top:1px solid #C8C8C8;min-width:0}
+.zfig-ficha dt{font-size:.62em;letter-spacing:.16em;text-transform:uppercase;color:#646366}
+.zfig-ficha dd{margin:0}
+.zfig-ficha dd.zfig-valor{font-size:1.12em;font-weight:700;color:#323232;line-height:1.2;white-space:nowrap}
+.zfig-ficha dd.zfig-aclara{font-size:.72em;line-height:1.3;color:#646366}
+.zfig-nota{margin:0;font-size:.75em;line-height:1.4;color:#646366}
+.zfig-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* contenedor angosto (lo decide el componente midiendo el contenedor): tarjeta arriba, figura, controles */
+.zfig-comp[data-forma="angosta"] .zfig-marco{overflow-x:hidden;overflow-y:auto}
+.zfig-comp[data-forma="angosta"] .zfig-lado{position:static;order:-1;width:auto;max-width:34em;flex:0 0 auto}
+.zfig-comp[data-forma="angosta"] .zfig-lienzo{display:flex;flex-direction:column;flex:1 1 auto;min-height:6em;aspect-ratio:auto}
+.zfig-comp[data-forma="angosta"] .zfig-leyenda{position:static;flex:0 0 auto;max-width:none;margin-top:.3em}
+.zfig-comp[data-forma="angosta"] .zfig-lienzo>svg{position:static;flex:1 1 auto;min-height:0;height:auto;aspect-ratio:var(--zfig-ar,20/9)}
+.zfig-comp[data-forma="angosta"] .zfig-ficha{grid-template-columns:repeat(3,minmax(0,1fr))}
+.zfig-comp[data-forma="angosta"] .zfig-explotar{margin-left:0}
+.zfig-comp[data-forma="angosta"][data-chico] .zfig-ficha{grid-template-columns:repeat(2,minmax(0,1fr))}
+.zfig-comp[data-forma="angosta"][data-chico] .zfig-tit{font-size:1.2em}
+.zfig-comp[data-forma="angosta"][data-chico] .zfig-selector input[type="range"]{flex:1 1 100%}
+.zfig-comp[data-forma="angosta"][data-chico] .zfig-modos{display:flex;width:100%}
+.zfig-comp[data-forma="angosta"][data-chico] .zfig-modos button{flex:1 1 0}
+.zfig-comp[data-forma="angosta"][data-chico] .zfig-lectura b{font-size:1.3em}
+.zfig-comp[data-forma="angosta"] .zfig-lado{max-width:34em!important}
+
+/* compacto: solo figura, tarjeta y controles mínimos */
+.zfig-comp[data-compacto] .zfig-ficha,.zfig-comp[data-compacto] .zfig-nota,.zfig-comp[data-compacto] .zfig-leyenda,.zfig-comp[data-compacto] .zfig-modos{display:none}
+.zfig-comp[data-compacto] .zfig-tarjeta{padding:.65em .85em}
+.zfig-comp[data-compacto] .zfig-tit{font-size:1.15em}
+.zfig-comp[data-compacto] .zfig-lado{width:17em}
+.zfig-comp[data-compacto][data-modo="modulos"] .zfig-lado{width:22em}
+.zfig-comp[data-compacto] .zfig-lecturas{column-gap:.8em}
+.zfig-comp[data-compacto] .zfig-lectura b{font-size:1.3em}
+
+/* ------------------------------------------------------------------ 3. vista fija (ZLTFigura.congelar) */
+svg.zfig-fija{display:block;width:100%;height:auto;overflow:visible}
+.zfig .mod-fija{fill:var(--zfig-acento);fill-opacity:.2;stroke:var(--zfig-acento);stroke-opacity:.9;stroke-width:1.4;vector-effect:non-scaling-stroke}
+
+@media print{
+  /* el halo es un desenfoque: al imprimir se rasteriza. Se saca para que la figura salga 100 % vectorial. */
+  .zfig .iso-halo{display:none}
+  .zfig-comp .zfig-pie,.zfig-comp .zfig-lado{break-inside:avoid}
+  .zfig-tarjeta{box-shadow:none}
+  .zfig{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ── grises de marca y acento de línea para figuras de parque o conjunto (PIVM, Álamos) ── */
+.zfig .g1 .iso-fill,.zfig .g1 .iso-top{fill:#DEDEDC}.zfig .g1 .iso-shade{fill:#CFCFCD}
+.zfig .g2 .iso-fill,.zfig .g2 .iso-top{fill:#C8C8C8}.zfig .g2 .iso-shade{fill:#B4B4B6}
+.zfig .g3 .iso-fill,.zfig .g3 .iso-top{fill:#8E8E92}.zfig .g3 .iso-shade{fill:#646366}
+.zfig .g4 .iso-fill,.zfig .g4 .iso-top{fill:#646366}.zfig .g4 .iso-shade{fill:#4a4a4d}
+.zfig .iso-solid[data-seamless].g1>.iso-top,.zfig .iso-solid[data-seamless].g1>.iso-shade{stroke:#DEDEDC}
+.zfig .iso-solid[data-seamless].g2>.iso-top,.zfig .iso-solid[data-seamless].g2>.iso-shade{stroke:#C8C8C8}
+.zfig .iso-solid[data-seamless].g3>.iso-top,.zfig .iso-solid[data-seamless].g3>.iso-shade{stroke:#8E8E92}
+.zfig .iso-solid[data-seamless].g4>.iso-top,.zfig .iso-solid[data-seamless].g4>.iso-shade{stroke:#646366}
+.zfig .iso-solid[data-seamless].dk>.iso-top,.zfig .iso-solid[data-seamless].dk>.iso-shade{stroke:#3B3B42}
+.zfig .iso-solid[data-seamless].acc>.iso-top,.zfig .iso-solid[data-seamless].acc>.iso-shade{stroke:var(--zfig-acc-luz)}
+.zfig .lacc .iso-line{stroke:var(--zfig-acento)}
+.zfig .lacc .iso-dots circle{fill:var(--zfig-acento);opacity:.9}
+.zfig .prox .iso-line{stroke:var(--zfig-acento);stroke-dasharray:5 4}
+.zfig .prox .iso-fill,.zfig .prox .iso-top{fill:var(--zfig-acento);fill-opacity:.07}
+
+/* ---- zoom y arrastre de la figura ---- */
+.zfig-zoom{position:absolute;right:.5em;bottom:.5em;z-index:3;display:flex;align-items:center;gap:.15em;padding:.2em;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid #ECECED;opacity:0;transition:opacity .2s}
+.zfig:hover .zfig-zoom,.zfig[data-zoom] .zfig-zoom,.zfig-zoom:focus-within{opacity:1}
+.zfig-zoom button{width:1.9em;height:1.9em;padding:0;border:0;border-radius:50%;background:transparent;color:#323232;font:inherit;font-weight:600;line-height:1;cursor:pointer}
+.zfig-zoom button:hover,.zfig-zoom button:focus-visible{background:#EDEAE1;outline:none}
+.zfig-zoom span{min-width:3.4em;text-align:center;font-size:.78em;color:#72838d;font-variant-numeric:tabular-nums}
+.zfig[data-zoom] .zfig-lienzo{overflow:hidden;border-radius:.6em}
+.zfig[data-zoom] .zfig-lienzo>svg{overflow:hidden;cursor:grab;touch-action:none}
+.zfig[data-arrastre] .zfig-lienzo>svg{cursor:grabbing}
+.zfig-comp[data-chico] .zfig-zoom{display:none}
+@media print{.zfig-zoom{display:none!important}}
+
+/* dos dedos sobre la figura son para el zoom del componente, también al 100 %; un dedo sigue desplazando la página */
+.zfig-comp .zfig-lienzo>svg{touch-action:pan-x pan-y}
+.zfig-zoom button:focus-visible{outline:2px solid #323232;outline-offset:1px}
+/* ---- giro por vistas (figuras con datos.vistas) ---- */
+.zfig[data-vistas] .zfig-zoom{opacity:1}
+.zfig-zoom .zfig-zoom-sep{width:1px;height:1.2em;margin:0 .25em;background:#DCDCD9}
+.zfig-zoom .zfig-giro-n{min-width:2.2em;cursor:default}
+.zfig-giro-nombre{position:absolute;right:.6em;bottom:3.3em;z-index:3;padding:.3em .8em;border-radius:999px;background:rgba(50,50,50,.88);color:#fff;font-size:.78em;line-height:1.3;opacity:0;transition:opacity .25s;pointer-events:none}
+.zfig-giro-nombre[data-ver]{opacity:1}
+.zfig[data-girando] .zfig-lienzo>svg{opacity:.55;transition:opacity .12s}
+.zfig-lienzo>svg.zfig-entra{animation:zfig-entra .3s ease-out}
+@keyframes zfig-entra{from{opacity:.2}to{opacity:1}}
+.zfig[data-quieto] .zfig-lienzo>svg.zfig-entra{animation:none}
+@media (prefers-reduced-motion:reduce){.zfig-lienzo>svg.zfig-entra{animation:none}}
+.zfig-comp[data-chico] .zfig-giro-nombre{display:none}
+@media print{.zfig-giro-nombre{display:none!important}}

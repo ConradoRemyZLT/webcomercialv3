@@ -1,0 +1,4 @@
+const fs=require('fs');const dir=process.argv[2];
+let ss=[];try{const x=fs.readFileSync(dir+'/xl/sharedStrings.xml','utf8');ss=[...x.matchAll(/<si>([\s\S]*?)<\/si>/g)].map(m=>[...m[1].matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map(t=>t[1]).join(''));}catch(e){}
+for(const f of fs.readdirSync(dir+'/xl/worksheets').filter(f=>f.endsWith('.xml'))){console.log('### '+f);const x=fs.readFileSync(dir+'/xl/worksheets/'+f,'utf8');
+for(const r of x.matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)){const cells=[...r[1].matchAll(/<c r="([A-Z]+)\d+"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)].map(c=>{const t=/t="s"/.test(c[2]);const v=(c[3]||'').match(/<v>([^<]*)<\/v>/);const is=(c[3]||'').match(/<t[^>]*>([^<]*)<\/t>/);let val=v?v[1]:(is?is[1]:'');if(t&&v)val=ss[+v[1]];return c[1]+':'+val;}).filter(s=>!/:$/.test(s));if(cells.length)console.log(cells.join(' | '));}}
